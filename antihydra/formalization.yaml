@@ -14,7 +14,9 @@ project:
     the seed admits a successful successor within the set for every member.
     The proof also gives a quantitative horizontal-ray bound and the
     Presburger-definable corollary. The seed's halting behavior is open in this
-    work, and priority is unclaimed.
+    work. mfornet's September 2026 note proves the general theorem first
+    (Theorem SL, for every state (n, b) with n at least 2); this entry
+    independently proves and formalizes the case of the seed (8, 0).
 
 classification:
   arxiv: [cs.LO]
@@ -39,20 +41,27 @@ review:
     outstanding.
 
 sources:
-  - title: "Antihydra has no semilinear inductive safety invariant"
-    type: original-proof
+  - title: "No Presburger or polynomial-guard invariant for Antihydra (Theorem SL)"
+    type: other
     authors:
-      - "Bryan Ehrlich"
-    relationship: other
+      - "mfornet"
+    identifier: "https://github.com/mfornet/antihydra-autoresearch/blob/5962e621d4d995a0b82334927b974a0fe3ae4ae9/notes/semilinear-certificates.md"
+    relationship: independently-proves
+    note: >-
+      Research note committed 2026-09-14. Theorem SL excludes every semilinear
+      sound invariant containing a state (n, b) with n at least 2, and its
+      Presburger corollary covers definable invariants. This entry's proof was
+      found without reference to the note and covers the seed (8, 0); the
+      general result and its priority belong to the note.
   - title: "BB(6) is Hard (Antihydra)"
-    type: article
+    type: web discussion
     authors:
       - "Shawn Ligocki"
     identifier: "https://www.sligocki.com/2024/07/06/bb-6-2-is-hard.html"
     relationship: background
     note: "Source of the shifted recurrence. Reuse license unverified."
   - title: "Antihydra machine reduction in google-deepmind/cryptids"
-    type: formalization
+    type: other
     authors:
       - "Google LLC"
     identifier: "https://github.com/google-deepmind/cryptids/tree/3647718b5df22e1a61462dec0376bd204526285a"
@@ -68,7 +77,7 @@ sources:
       Pacific Journal of Mathematics 16 (1966), 285–296. Classical
       Presburger-semilinear characterization. Reuse license unverified.
   - title: "Mathlib's Presburger definability theory"
-    type: formalization
+    type: other
     authors:
       - "The Mathlib Contributors"
     identifier: "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"

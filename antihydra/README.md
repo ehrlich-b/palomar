@@ -70,8 +70,16 @@ coordinates fail as inductive safety certificates. The quantitative ray
 bound explains the failure for all periods and credits, so the theorem
 is a candidate for a short note in Busy Beaver research or arithmetic
 program verification. The comparison with the pinned DeepMind and
-Antihydra-Basics revisions found no matching obstruction. Priority
-beyond that bounded comparison remains open.
+Antihydra-Basics revisions found no matching obstruction.
+
+The general result is earlier. mfornet's research note
+[No Presburger or polynomial-guard invariant for Antihydra](https://github.com/mfornet/antihydra-autoresearch/blob/5962e621d4d995a0b82334927b974a0fe3ae4ae9/notes/semilinear-certificates.md),
+committed on 14 September 2026, proves Theorem SL: no sound semilinear
+forward invariant contains a state `(n, b)` with `n ≥ 2`. Its Presburger
+corollary covers every definable invariant. This entry's proof was found
+without reference to the note. It is an independent proof and Lean
+formalization of the case of the seed `(8, 0)`, and the priority belongs
+to the note.
 
 ## Provenance and verification
 
