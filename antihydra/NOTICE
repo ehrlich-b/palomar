@@ -5,3 +5,9 @@ Licensed under the Apache License, Version 2.0.
 The arithmetic model follows Shawn Ligocki's “BB(6) is Hard (Antihydra).”
 Mathlib supplies the definitions and theorems for semilinear and
 Presburger-definable sets. Attribution and dependency details are in README.md.
+
+earlier/AntihydraSemilinear.lean.txt is an unchanged copy of the author's
+earlier Lean file, from which this proof was adapted. Its final section adapts
+the symbolic transition table of google-deepmind/cryptids, commit
+3647718b5df22e1a61462dec0376bd204526285a, copyright 2026 Google LLC, licensed
+under the Apache License, Version 2.0.
