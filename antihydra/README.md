@@ -79,7 +79,15 @@ forward invariant contains a state `(n, b)` with `n ≥ 2`. Its Presburger
 corollary covers every definable invariant. This entry's proof was found
 without reference to the note. It is an independent proof and Lean
 formalization of the case of the seed `(8, 0)`, and the priority belongs
-to the note.
+to the note. The same repository has an
+[earlier Lean proof of the growth step](https://github.com/mfornet/antihydra-autoresearch/blob/5962e621d4d995a0b82334927b974a0fe3ae4ae9/lean/CertificateGrowth.lean);
+no code is shared.
+
+The Lean proof here is adapted from the author's own earlier file, published
+unchanged as
+[AntihydraSemilinear.lean.txt](https://github.com/ehrlich-b/palomar/blob/b68a427f5942d1fe2855fc2222824449f29c7416/antihydra/earlier/AntihydraSemilinear.lean.txt).
+This entry keeps its arithmetic part, ports it to Lean's module system and
+leaves out the section that connects the rounds to the symbolic machine.
 
 ## Provenance and verification
 

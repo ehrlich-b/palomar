@@ -58,6 +58,11 @@ sources:
     authors:
       - "Shawn Ligocki"
     identifier: "https://www.sligocki.com/2024/07/06/bb-6-2-is-hard.html"
+    contributors:
+      - name: "mxdys"
+        role: "Discovered and shared the six-state machine on 28 June 2024"
+      - name: "Racheline (@rae)"
+        role: "Discovered and shared the precise arithmetic rules"
     relationship: background
     note: "Source of the shifted recurrence. Reuse license unverified."
   - title: "Antihydra machine reduction in google-deepmind/cryptids"
@@ -83,3 +88,34 @@ sources:
     identifier: "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"
     relationship: background
     note: "Apache-2.0. Supplies semilinearity and the definability equivalence."
+
+related_formalizations:
+  - id: "https://github.com/ehrlich-b/palomar/blob/b68a427f5942d1fe2855fc2222824449f29c7416/antihydra/earlier/AntihydraSemilinear.lean.txt"
+    relationship: adapts
+    note: >-
+      The author's earlier Lean file, on which this proof is based; an unchanged
+      copy of private revision 9bb9d1b427ecee4f03900693818f82522a1d3e34. This
+      entry keeps the arithmetic part (the ray bound, the growth argument, the
+      main theorem and the Presburger corollary), ports it to Lean's module
+      system, and leaves out the final section, which connects the arithmetic
+      rounds to the symbolic machine.
+  - id: "https://github.com/mfornet/antihydra-autoresearch/blob/5962e621d4d995a0b82334927b974a0fe3ae4ae9/lean/CertificateGrowth.lean"
+    relationship: independent
+    note: >-
+      Earlier Lean proof of the growth step, for every start of at least 2. It
+      leaves the full obstruction to the paper proof in the note cited under
+      sources. No code is shared.
+  - id: "https://github.com/google-deepmind/cryptids/blob/3647718b5df22e1a61462dec0376bd204526285a/BusyBeaver/BB6/M_1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_HHH0RA.lean"
+    relationship: other
+    note: >-
+      Proves that the machine halts on the blank tape exactly when a symbolic
+      system started from P(0,3,1) does. Context only; this entry imports none
+      of it.
+  - id: "https://github.com/DennisKoshta/antihydra-orbit-lean/blob/c9770472db9aaa15210ac54507a315f6c8bf51f5/AntihydraOrbit/Bridge.lean"
+    relationship: independent
+    note: >-
+      Connects the arithmetic rounds to the symbolic machine. Context only; this
+      entry imports none of it.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.lean"
+    relationship: builds-on
+    note: "Supplies the equivalence of Presburger definability and semilinearity used in the corollary."
