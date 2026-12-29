@@ -1,0 +1,247 @@
+version: v0.4
+
+project:
+  name: "Measure a, then b: five laws leave only one rule, √a·b·√a, in infinite dimension"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    Send a photon through filter a, which dims some polarisations without blocking them,
+    then through filter b. How likely is it to pass both? Quantum theory describes each
+    filter by an operator, a kind of matrix, that gives every photon its chance of passing,
+    and usually takes √a·b·√a, the Lüders rule, for passing both. But the operator doesn't
+    say what the filter does to the photon, so other rules are possible. Gudder and Greechie
+    wrote down five laws for one rule that covers all filters. How much choice do they
+    leave? AI found the proof given here and wrote it in Lean, which checked it. No person
+    has reviewed it.
+
+
+    Proved here for complex Hilbert spaces: in infinite dimension the laws leave only the
+    Lüders rule. No continuity is assumed. In every finite dimension from 2 up they allow
+    others: in one example the chance is 1/16 instead of 9/16. The dimension is the largest
+    number of states that can be told apart with certainty: 2 for a photon's polarisation,
+    infinite for a particle on a line.
+
+
+    Liu and Wu found the other rules, and Google DeepMind has a Lean proof of that. Van de
+    Wetering proved uniqueness in infinite dimension under two extra conditions. An AI
+    search found no earlier proof from the five laws alone; it could have missed one. The
+    theorem says nothing about a single device, and it doesn't list all rules in finite
+    dimension.
+
+classification:
+  arxiv: [math-ph, quant-ph, math.OA]
+  msc2020: ["81P15", "81P10", "47B65"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Fable 5.2 (Anthropic) and GPT-6.3 Astra (OpenAI) found the proof in exchange
+        with each other. GPT-6.3 Astra wrote the Lean proofs through Codex. Claude Opus 5.6
+        (Anthropic) reduced them to the present files and wrote the README and this
+        description. Gemini 4 Neon (Google) suggested changes to the texts and drafted the
+        picture. All of it was done under Bryan Ehrlich's direction.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "GPT-6.3 Astra (OpenAI), a separate run that took no part in this package"
+  notes: >-
+    GPT-6.3 Astra also wrote the Lean proofs, but separate runs did the reviews. The earlier
+    one stated the theorem in Lean from a description in words and derived its version from
+    an earlier arrangement of the files. The last one rebuilt the present files from source,
+    compared the theorem with the README and the five laws with Liu and Wu's paper, and
+    worked through the example and the proof outline. `lake comparator --paranoid` accepts
+    the theorem, which uses only propext, Classical.choice and Quot.sound. After that two
+    comments in the Lean files and some wording were corrected. No person has reviewed the
+    proof or the Lean statements.
+
+sources:
+  - title: >-
+      A uniqueness problem of the sequence product on operator effect algebra E(H)
+    type: paper
+    authors:
+      - "Liu Weihua"
+      - "Wu Junde"
+    id: "arXiv:0812.0630"
+    location: "J. Phys. A: Math. Theor. 42 (2009), 185206. Problem 1.1, Theorem 4.3 and Remark 1 of arXiv version 3"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      Source of the five laws in the form used here, and of the finite half of the theorem.
+      Theorem 4.3 shows that a^(1/2+i) b a^(1/2-i) obeys the five laws if the dimension is
+      finite, and Remark 1 says that t·i works as well as i, for any real t. The proof here
+      is a different one, by a trace identity, and covers every real t other than 0 in every
+      finite dimension from 2 up. The paper does not treat uniqueness in infinite dimension.
+      For that half an AI literature search on 29 December 2026 found no earlier proof from
+      the five laws alone. It did not cover Google Scholar, MathSciNet, Chinese databases or
+      GitHub code search.
+  - title: >-
+      Three characterisations of the sequential product
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.08453"
+    location: "J. Math. Phys. 59 (2018), 082202. Lemma 5.8, Theorem 5.9 and the opening of Section 5 of arXiv version 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The nearest earlier result. Theorem 5.9 proves uniqueness of √a b √a on the effects of
+      every complex Hilbert space from the five laws and two further conditions: invariance
+      under all unital order isomorphisms (among them the transpose, which excludes every t
+      other than 0 from dimension 2 up), and norm-continuity in the first effect. Lemma 5.8
+      gives the form of a∘b up to a phase for invertible a with finite spectrum. Here
+      neither condition is assumed. Section 5 also names the rules a^(1/2+it) b a^(1/2-it)
+      as sequential products on the effects of a Hilbert space, citing Liu and Wu, without a
+      limit on the dimension. Liu and Wu prove this in finite dimension. By the theorem here
+      it fails in infinite dimension for every t other than 0.
+  - title: >-
+      Sequential product on standard effect algebra E(H)
+    type: paper
+    authors:
+      - "Shen Jun"
+      - "Wu Junde"
+    id: "arXiv:0905.0596"
+    location: "J. Phys. A: Math. Theor. 42 (2009), 345203"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorems 2.1 and 2.2 fix the value of every sequential product on projections and on
+      commuting pairs, in every dimension. Theorem 3.1 gives a general way to build
+      sequential products in finite dimension.
+  - title: >-
+      Characterization of the sequential product on quantum effects
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Frédéric Latrémolière"
+    id: "arXiv:0803.3867"
+    location: "J. Math. Phys. 49 (2008), 052106"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Characterises √a b √a by other conditions, among them a duality between effects and
+      states and some continuity. Calls uniqueness under the five laws an open problem in
+      2008.
+  - title: >-
+      A universal property for sequential measurement
+    type: paper
+    authors:
+      - "Abraham Westerbaan"
+      - "Bas Westerbaan"
+    id: "arXiv:1603.00410"
+    location: "J. Math. Phys. 57 (2016), 092203"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Characterises √a b √a by other laws, for all von Neumann algebras together.
+  - title: >-
+      Remarks on the sequential products
+    type: paper
+    authors:
+      - "Liu Weihua"
+      - "Wu Zhaoqi"
+      - "Wu Junde"
+    id: "arXiv:1009.2593"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Shows that for each a the finite-dimensional rules of Shen and Wu differ from √a b √a
+      only by a unitary that commutes with a.
+  - title: >-
+      Uniqueness and order in sequential effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Richard Greechie"
+    id: "arXiv:math/0211033"
+    location: "Int. J. Theor. Phys. 44 (2005)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Says of the product on the effects of a Hilbert space that its uniqueness was not
+      known. Theorem 4.8 characterises √a b √a by other and stronger conditions.
+  - title: >-
+      Sequential Effect Algebras: Algebraic Structure, Measurement Composition, Rigidity and
+      Classification
+    type: paper
+    authors:
+      - "Joaquim Reizi Higuchi"
+    id: "https://zenodo.org/records/25633565"
+    location: "Zenodo, version 0.6.1, 25 December 2026. Research Problems 1 and 2, p. 28"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      A survey. Page 28 poses two questions about rules in infinite dimension. The README
+      explains why the answer to Research Problem 1 is no and to Research Problem 2 is yes.
+      AI made and checked these two deductions, and they are not part of the Lean files.
+      Theorem 12.3 of the survey is not affected.
+  - title: >-
+      Sequential quantum measurements
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "G. Nagy"
+    location: "J. Math. Phys. 42 (2001), 5212-5222"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Source, according to Gudder and Greechie, of the fact that √a b √a obeys the five laws
+      in every dimension. Cited from arXiv:math/0211033, Example 4.
+  - title: >-
+      Open problems for sequential effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+    id: "doi:10.1007/s10773-005-8015-1"
+    location: "Int. J. Theor. Phys. 44 (2005), 2199-2206"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Asks whether √a b √a is the only sequential product on the effects of a Hilbert space.
+      The question is quoted here from Problem 1.1 of Liu and Wu.
+  - title: >-
+      Sequential products on effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Richard Greechie"
+    id: "doi:10.1016/S0034-4877(02)80007-6"
+    location: "Rep. Math. Phys. 49 (2002), 87-111"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduced sequential effect algebras, from which the five laws come. Cited from the
+      later papers in this list.
+  - title: >-
+      A generalized Schwarz inequality and algebraic invariants for operator algebras
+    type: paper
+    authors:
+      - "R. V. Kadison"
+    location: "Ann. of Math. 56 (1952), 494-503"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Source of the fact that a linear order isomorphism between C*-algebras that keeps the
+      unit also keeps the Jordan product. Step 1 of the proof uses the case of all bounded
+      operators, which the Lean files prove themselves. Cited from arXiv:1904.09278.
+
+related_formalizations:
+  - id: "PALOMAR-2026-08-22-000006"
+    relationship: other
+    note: >-
+      By the same author, about finite dimension and about sequential products that are also
+      continuous in the first effect. On n by n complex matrices with n at least 3 every
+      such product has the form a^(1/2+it) b a^(1/2-it) for exactly one real t. On real
+      symmetric matrices it has the form √a b √a. That these products obey the laws is not
+      shown there. It is not a dependency of this entry.
+  - id: "https://github.com/google-deepmind/formal-papers-2008/tree/fccc872ec03febdc118c79bbf900afb300682070/arxiv/0812.0630"
+    relationship: independent
+    note: >-
+      The folder arxiv/0812.0630 formalizes Liu and Wu's paper: in finite dimension the
+      rules a^(1/2+it) b a^(1/2-it) obey the five laws for every real t, and from dimension
+      2 up there is one that differs from √a b √a. It was there before this entry. It says
+      nothing about uniqueness in infinite dimension. Nothing here is taken from it.

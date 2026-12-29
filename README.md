@@ -1,13 +1,34 @@
-# Palomar formalizations
+# Measure a, then b: what can the rule be?
 
-## Antihydra
+**AI found the proof of the first result below and wrote it in Lean, a language in which a computer checks every step. The older entries were written mostly by AI. Bryan Ehrlich directed the work. Nothing here has been peer reviewed.**
 
-The Antihydra entry proves that no semilinear inductive safety invariant
-exists for the shifted recurrence from `(8, 0)`. It also derives the
-Presburger-definable corollary.
+Send a photon through a filter that dims some polarisations, then through another. How likely is it to pass both? Quantum theory describes the filters by operators a and b, and passing both usually by √a·b·√a. But the operators don't say what the filters do to the photon, so other rules are possible.
 
-The Palomar project path is `antihydra` and the Comparator configuration
-is `antihydra/comparator.json`.
-[Read the proof overview and build instructions](antihydra/README.md).
+Five laws restrict them. One says: if no photon gets through a and then b, none gets through b and then a. The laws leave a choice for any finite number of qubits, and [none](one-rule/README.md) for a single mode of light, which has infinite dimension.
 
-This repository is licensed under the [Apache License 2.0](LICENSE).
+![With two levels, two rules obey the laws. In infinite dimension only the usual one does.](one-rule/two-rules.svg)
+
+*Yes means that the photon passes. The arrows show its state, dashed before the first filter, solid after it. The hotel with infinitely many rooms is an idea from the proof.*
+
+| Result | Who had what before | What it doesn't say |
+|---|---|---|
+| [In infinite dimension, five laws leave only √a·b·√a.](one-rule/README.md) | Finite dimension allows others: Liu and Wu (2009), in Lean by Google DeepMind. Infinite, two more conditions: van de Wetering (2018). | What one device does, or which rules finite dimension allows. |
+| [Continuous rules under the laws](https://palomar-registry.org/entry?id=PALOMAR-2026-08-22-000006&version=1) must be √a·b·√a for real matrices, a^(1/2+it)·b·a^(1/2−it) (t real) for complex ones from size 3. | Liu and Wu (2009): the rules with t obey the laws. | That all these rules obey the laws, or anything about complex 2 × 2 matrices. |
+
+## Known theorems
+
+Older entries in the public registry Palomar, mostly about *Jordan algebras*, such as the observables of quantum theory with the product (ab + ba)/2. All but "Powers" are in finite dimension.
+
+- [The order determines the product](https://palomar-registry.org/entry?id=PALOMAR-2026-08-23-000005&version=1)
+- [Spectral theorem](https://palomar-registry.org/entry?id=PALOMAR-2026-08-23-000006&version=1)
+- [The product alone gives an inner product](https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000001&version=1)
+- [Splitting into blocks](https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000008&version=1)
+- [Powers multiply as usual](https://palomar-registry.org/entry?id=PALOMAR-2026-08-21-000009&version=1) (Albert)
+- [Wigner's theorem for real spaces](https://palomar-registry.org/entry?id=PALOMAR-2026-08-21-000001&version=1)
+- Hurwitz's theorem: [dimensions 1, 2, 4 and 8](https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000015&version=1), and [the four number systems](https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000018&version=1)
+
+## Something else
+
+[Antihydra](antihydra/README.md) is a small Turing machine. A semilinear inductive invariant can't prove that it never stops. An earlier public note by mfornet proves more.
+
+Each folder's README explains the proof and how to check it. License: [Apache-2.0](LICENSE).
