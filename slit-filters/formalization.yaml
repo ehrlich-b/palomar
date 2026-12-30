@@ -1,0 +1,176 @@
+version: v0.4
+
+project:
+  name: "Which grey filters rule out interference of three or more slits"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    In quantum theory two slits interfere, but three slits add nothing new. What would force
+    this in other theories? AI found the answer given here for one kind of experiment and
+    wrote the proof in Lean. Lean accepts it. No person has reviewed it.
+
+
+    Cover some slits with a grey filter. For a covered slit it multiplies the chance by q²,
+    with 0 < q < 1, and it multiplies the interference between covered and clear slits by q.
+    Suppose this turns allowed states into allowed states for a given list of coverings. The
+    states form a closed convex cone, in any dimension. Opening only S and then only T leaves
+    just the slits in both, and closing slits that give nothing doesn't change the state.
+
+
+    Then the interference of a set T of at least two slits is ruled out exactly if there are
+    no positive weights on T with sum 1 for which, in each covering that splits T, the clear slits have
+    at least half of the weight. If there are such weights, some system with these coverings
+    has interference of T. So two slits can always interfere. For n ≥ 3, coverings that leave one
+    slit clear rule out all interference of three or more of n slits exactly if at least n − 1 of
+    the slits can be the clear one.
+
+
+    For real symmetric positive semidefinite matrices, as in quantum theory with real
+    numbers, all coverings are allowed. That the filter dims interference by q is an assumption, not a result.
+
+classification:
+  arxiv: [quant-ph, math-ph, math.FA]
+  msc2020: ["81P16", "46A55"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Gemini 4 Neon (Google) found the theorem and the proof and wrote them in Lean
+        4.38.0-rc2. GPT-6.3 Astra (OpenAI) checked the statement, looked for counterexamples
+        and searched for earlier work. Claude Opus 5.6 (Anthropic) wrote the README and this
+        description. Bryan Ehrlich directed the work.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "GPT-6.3 Astra (OpenAI)"
+    - "Claude Opus 5.6 (Anthropic)"
+  notes: >-
+    A separate run of GPT-6.3 Astra read the statement line by line, tested its limits with
+    examples and compared it with earlier papers. After that only comments in Challenge.lean
+    changed. Gemini 4 Neon, which wrote the proof, ran `lake build`, the axiom audit and
+    `lake comparator --paranoid`. Claude Opus 5.6 read the statement, then rebuilt the
+    package on another copy without network access and ran the axiom audit and `lake
+    comparator --paranoid` again. Lean's default and paranoid kernels, con-leche and con-ron
+    accept the theorem. The proof uses only propext, Classical.choice and Quot.sound. After
+    that only the README, this file and LICENSE were changed. A second run of GPT-6.3 Astra
+    compared the README and this file with Challenge.lean and with the proof files, and
+    checked the numbers and the credits against the notes it had at hand. Its corrections
+    are included. It did not rebuild the package or search the web. No person has reviewed
+    the proof, the Lean statement or the text.
+
+sources:
+  - title: >-
+      The theorem as stated in Challenge.lean
+    type: original-proof
+    relationship: other
+    note: >-
+      Proved in this repository. The filter map, the splitting into interference terms, the
+      cones used as examples and the theorem on linear inequalities were all known, see
+      below. An AI literature search on 30 December 2026 found no earlier proof of the exact
+      condition for arbitrary lists of coverings. It could have missed one.
+  - title: >-
+      Quantum mechanics as quantum measure theory
+    type: paper
+    authors:
+      - "Rafael D. Sorkin"
+    id: "arXiv:gr-qc/9401003"
+    location: "Mod. Phys. Lett. A 9 (1994), 3119-3128"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduces the interference terms for two, three and more slits.
+  - title: >-
+      Perspectives on the formalism of quantum theory
+    type: other
+    authors:
+      - "Cozmin Ududec"
+    location: "PhD thesis, University of Waterloo, 2012. Example 4.55, pp. 87-88"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Example 4.55 is a system with three-slit interference. Up to a factor it is the example
+      with weights 1/2, 1/4 and 1/4 in the README.
+  - title: >-
+      A generalized quantum theory
+    type: paper
+    authors:
+      - "Gerd Niestegge"
+    id: "arXiv:1402.0159"
+    location: "Found. Phys. 44 (2014), 1216-1229. Lemma 5 and Corollary 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Rules out three-slit interference with the same kind of map, assumed for all events,
+      for every strength and in both directions.
+  - title: >-
+      Higher-order interference and single-system postulates characterizing quantum theory
+    type: paper
+    authors:
+      - "Howard Barnum"
+      - "Markus P. Müller"
+      - "Cozmin Ududec"
+    id: "arXiv:1403.4147"
+    location: "New J. Phys. 16 (2014), 123029"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Has the absence of interference of three or more slits among its postulates for a
+      single system.
+  - title: >-
+      Deriving Grover's lower bound from simple physical principles
+    type: paper
+    authors:
+      - "Ciarán M. Lee"
+      - "John H. Selby"
+    id: "arXiv:1604.03118"
+    location: "New J. Phys. 18 (2016), 093047. Lemmas 1 and 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Splits a state into its interference terms by the sums used here.
+  - title: >-
+      Oracles and query lower bounds in generalised probabilistic theories
+    type: paper
+    authors:
+      - "Howard Barnum"
+      - "Ciarán M. Lee"
+      - "John H. Selby"
+    id: "arXiv:1704.05043"
+    location: "Found. Phys. 48 (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Uses the same splitting.
+  - title: >-
+      Multipath interference of every finite order with commuting arm controls
+    type: paper
+    authors:
+      - "João V. R. Alencar"
+      - "Allan R. P. Moreira"
+      - "João B. R. Silva"
+    id: "arXiv:2612.17141"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies systems with interference of every order, with slit filters and cones like the
+      ones here. Its maps change phases and don't dim.
+  - title: >-
+      Generalized power cones: optimal error bounds and automorphisms
+    type: paper
+    authors:
+      - "Ying Lin"
+      - "Scott B. Lindstrom"
+      - "Bruno F. Lourenço"
+      - "Ting Kei Pong"
+    id: "arXiv:2211.16142"
+    location: "SIAM J. Optim. 34 (2024), 1316-1340"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies the cones used here for the second part of the theorem, and the linear maps
+      that preserve them.

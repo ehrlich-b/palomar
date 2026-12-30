@@ -1,6 +1,6 @@
 # Measure a, then b: what can the rule be?
 
-**AI found the proof of the first result below and wrote it in Lean, a language in which a computer checks every step. The older entries were written mostly by AI. Bryan Ehrlich directed the work. Nothing here has been peer reviewed.**
+**AI found the proofs of the first result below, and of those under "Other questions", and wrote them in Lean, a language in which a computer checks every step. The older entries were written mostly by AI. Bryan Ehrlich directed the work. Nothing here has been peer reviewed.**
 
 Send a photon through a filter that dims some polarisations, then through another. How likely is it to pass both? Quantum theory describes the filters by operators a and b, and passing both usually by √a·b·√a. But the operators don't say what the filters do to the photon, so other rules are possible.
 
@@ -14,6 +14,12 @@ Five laws restrict them. One says: if no photon gets through a and then b, none 
 |---|---|---|
 | [In infinite dimension, five laws leave only √a·b·√a.](one-rule/README.md) | Finite dimension allows others: Liu and Wu (2009), in Lean by Google DeepMind. Infinite, two more conditions: van de Wetering (2018). | What one device does, or which rules finite dimension allows. |
 | [Continuous rules under the laws](https://palomar-registry.org/entry?id=PALOMAR-2026-08-22-000006&version=1) must be √a·b·√a for real matrices, a^(1/2+it)·b·a^(1/2−it) (t real) for complex ones from size 3. | Liu and Wu (2009): the rules with t obey the laws. | That all these rules obey the laws, or anything about complex 2 × 2 matrices. |
+
+## Other questions about quantum theory
+
+| Result | Who had what before | What it doesn't say |
+|---|---|---|
+| [Which grey filters rule out interference of three or more slits.](slit-filters/README.md) | Ududec (2012): a system with three-slit interference. Niestegge (2014): there is none if all such filters are allowed, in both directions. | Why a filter should dim interference as it does in quantum theory. |
 
 ## Known theorems
 
