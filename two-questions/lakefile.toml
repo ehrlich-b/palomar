@@ -1,0 +1,22 @@
+name = "JointEqualityXor"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Challenge", "Solution", "Examples"]
+# No options that change elaboration: the Challenge has to compile the same way with plain `lean`.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "JointEqualityXor"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Examples"

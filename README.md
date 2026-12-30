@@ -20,6 +20,7 @@ Five laws restrict them. One says: if no photon gets through a and then b, none 
 | Result | Who had what before | What it doesn't say |
 |---|---|---|
 | [Which grey filters rule out interference of three or more slits.](slit-filters/README.md) | Ududec (2012): a system with three-slit interference. Niestegge (2014): there is none if all such filters are allowed, in both directions. | Why a filter should dim interference as it does in quantum theory. |
+| [Two questions, one quantum bit: a complex one does better than a real one.](two-questions/README.md) | Tavakoli and others (2020): the best plan for the second question alone. | What entanglement allows, or plans that aren't the best for the first question. |
 
 ## Known theorems
 

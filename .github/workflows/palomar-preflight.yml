@@ -11,7 +11,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: slitfilters1
+      request_id: twoquestion1
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"slit-filters","comparator_config_path":"slit-filters/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"two-questions","comparator_config_path":"two-questions/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

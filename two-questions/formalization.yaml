@@ -1,0 +1,163 @@
+version: v0.4
+
+project:
+  name: "Two questions, one quantum bit: a complex one does better than a real one"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    Alice and Bob each get one of four labels, and Alice sends Bob one quantum bit. Bob asks
+    either whether the labels are the same, or for one more bit: the first bit of Alice's
+    label, its second bit, or whether the two differ. They share common coin tosses, but no
+    entanglement. AI found the result and wrote the proof in Lean. Lean accepts it. No person
+    has reviewed it.
+
+
+    For "same or different" alone, a quantum bit with real matrices is as good as one with
+    complex matrices. The smallest error for the worst pair of labels is about 0.2287 for
+    both. If this error has to be reached, the best chance to get the extra bit right, in the
+    worst case over labels and questions, is about 0.7459 for real matrices and 0.7765 for complex ones.
+
+
+    The coin needs at least 4 values for real matrices and 3 for complex ones to reach the
+    smallest error, and 9 and 7 to be best at both. The coin may be unfair, with any finite
+    number of values. Exact formulas are given.
+
+
+    In the theorem the states are the points of a ball of any dimension from 2 up, and the
+    chance of a yes is an affine function on it. A separate file checks the usual formulas
+    that make the disc the real quantum bit and the ball in space the complex one. An AI search found no earlier proof by others, but it could have missed one.
+
+classification:
+  arxiv: [quant-ph, cs.IT]
+  msc2020: ["81P45", "81P16"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        GPT-6.3 Astra (OpenAI) found the smallest error and proved it in Lean, in files of
+        ours that aren't public. Gemini 4 Neon (Google) found the rest and wrote the proof in Lean 4.38.0-rc2.
+        GPT-6.3 Astra checked the statement and searched for earlier work. Claude Opus 5.6
+        (Anthropic) recalculated the plans and wrote the README and this description. Bryan
+        Ehrlich directed the work.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "GPT-6.3 Astra (OpenAI)"
+    - "Claude Opus 5.6 (Anthropic)"
+  notes: >-
+    A separate run of GPT-6.3 Astra read the statement line by line, recalculated its
+    numbers and compared it with earlier papers. After that only comments in Challenge.lean
+    changed. Gemini 4 Neon, which wrote the proof, ran `lake build`, the axiom audit and
+    `lake comparator --paranoid`. Claude Opus 5.6 read the statement, then rebuilt the
+    package on another copy without network access and ran the axiom audit and `lake
+    comparator --paranoid` again. Lean's default and paranoid kernels, con-leche and con-ron
+    accept the theorem. The proof uses only propext, Classical.choice and Quot.sound. With a
+    small program Claude Opus 5.6 also recalculated the four plans that reach the bounds,
+    for all pairs of labels and all three questions. After that only the README, this file
+    and LICENSE were changed. A second run of GPT-6.3 Astra compared the README and this
+    file with Challenge.lean and with the proof files, and checked the numbers and the
+    credits against the notes it had at hand. Its corrections are included. It did not
+    rebuild the package or search the web. No person has reviewed the proof, the Lean
+    statement or the text.
+
+sources:
+  - title: >-
+      The theorem as stated in Challenge.lean
+    type: original-proof
+    relationship: other
+    note: >-
+      Proved in this repository. The best chance for the extra bit alone was known, see
+      Tavakoli and others below. An AI literature search on 30 December 2026 found no earlier
+      proof by others of the smallest error, the two chances or the numbers of coin values. It
+      could have missed one.
+  - title: >-
+      Self-testing non-projective quantum measurements in prepare-and-measure experiments
+    type: paper
+    authors:
+      - "Armin Tavakoli"
+      - "Massimiliano Smania"
+      - "Tamás Vértesi"
+      - "Nicolas Brunner"
+      - "Mohamed Bourennane"
+    id: "arXiv:1811.12712"
+    location: "Science Advances 6 (2020). Eq. 15 and Appendix C of the arXiv version"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The same three questions without "same or different". The best plan for a complex
+      quantum bit is a regular tetrahedron, with chance (1 + 1/√3)/2.
+  - title: >-
+      Mutually unbiased balanced functions & generalized random access codes
+    type: paper
+    authors:
+      - "Vaisakh M"
+      - "Ram krishna Patra"
+      - "Mukta Janpandit"
+      - "Samrat Sen"
+      - "Anubhav Chaturvedi"
+      - "Manik Banik"
+    id: "arXiv:2105.03932"
+    location: "Phys. Rev. A 104 (2021), 012420"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Treats questions of this kind more generally, among them these three.
+  - title: >-
+      Quantum random access codes with shared randomness
+    type: paper
+    authors:
+      - "Andris Ambainis"
+      - "Debbie Leung"
+      - "Laura Mancinska"
+      - "Maris Ozols"
+    id: "arXiv:0810.2937"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies common coin tosses for quantum random access codes.
+  - title: >-
+      Classical and quantum fingerprinting with shared randomness and one-sided error
+    type: paper
+    authors:
+      - "R. T. Horn"
+      - "A. J. Scott"
+      - "J. Walgate"
+      - "R. Cleve"
+      - "A. I. Lvovsky"
+      - "B. C. Sanders"
+    id: "arXiv:quant-ph/0501021"
+    location: "Quantum Inf. Comput. 5 (2005), doi:10.26421/qic5.3-6. Theorem 4 of arXiv version 2, p. 6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4 gives the smallest error for "same or different" for classical messages with
+      common coin tosses, when equal labels are always recognised. Here both kinds of error are allowed.
+  - title: >-
+      One-qubit fingerprinting schemes
+    type: paper
+    authors:
+      - "J. Niel de Beaudrap"
+    id: "arXiv:quant-ph/0309036"
+    location: "Phys. Rev. A 69 (2004), 022307"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The neighbouring question in which both people send one quantum bit to a third and
+      share no randomness.
+  - title: >-
+      Optimal classical and quantum real and complex dimension witness
+    type: paper
+    authors:
+      - "Josep Batle"
+      - "Adam Bednorz"
+    id: "arXiv:2202.03197"
+    location: "Phys. Rev. A 105 (2022), 042433"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Compares what real and complex quantum systems can do in other tasks.
