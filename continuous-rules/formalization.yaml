@@ -1,0 +1,245 @@
+version: v0.4
+
+project:
+  name: "Measure a, then b: from size 3 up, complex matrices leave one number free, real and quaternionic ones none"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    You know how likely a measurement is to say yes. What may the state look like after a
+    yes? AI found the proof given here and wrote it in Lean, which checked it. No outside
+    expert has reviewed the Lean files.
+
+
+    For "a, then b, and yes both times" quantum theory usually takes √a·b·√a, the Lüders
+    rule, where a and b are matrices that give the chances of a yes. But a alone doesn't
+    force it. Van de Wetering wrote down seven laws for one rule that covers all
+    measurements, among them that it is continuous in a. This entry finds every rule that
+    obeys them, on given finite-dimensional systems.
+
+
+    On complex Hermitian n × n matrices with n ≥ 3 these are Liu and Wu's rules
+    a^(1/2+it)·b·a^(1/2−it), one for each real number t, with both powers 0 on the kernel of
+    a. On real symmetric matrices of every size, quaternionic Hermitian ones with n ≥ 3 and
+    octonionic Hermitian ones with n = 3, only the Lüders rule is left.
+
+
+    For a qubit, t may depend continuously on the axis of a, with the same t for opposite
+    directions. All rules are also given for the two-level systems whose states form a ball
+    in any dimension from 2 up. In a finite product of blocks each block has its own rule.
+    That every system of this kind (a finite-dimensional Euclidean Jordan algebra) is a
+    product of blocks of these kinds is a known theorem, which isn't proved here.
+
+classification:
+  arxiv: [quant-ph, math-ph, math.RA]
+  msc2020: ["81P15", "17C90", "81P10"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 4.8 and 5.5 and Claude Fable 5, 5.1 and 5.2 (Anthropic) developed the
+        proof. GPT models (OpenAI) checked it. GPT-6.1, GPT-6.2 and GPT-6.3 (OpenAI) wrote
+        the Lean proofs using EuclideanJordan, a library by Claude models. Gemini 4 (Google)
+        wrote Challenge.lean and ported the proofs to Lean 4.38.0-rc2. Claude Opus 5.6 drafted
+        the README and metadata. OpenAI Codex reviewed the entry and suggested edits.
+        Bryan Ehrlich directed the work.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "OpenAI GPT-6.3 (earlier statement review)"
+    - "OpenAI Codex (GPT-6, earlier verification and separate review of the rewrite)"
+    - "Claude Opus 5.6 (Anthropic), a separate run from the one that drafted the text"
+  notes: >-
+    A separate OpenAI Codex agent read the three Lean statements before comparing them with
+    the title, README and metadata. It recalculated the example by hand, traced the proof
+    sketch, checked the credits against available sources and earlier Palomar records, and
+    screened the files and commit history for private information. At an earlier commit,
+    which isn't in this repository, the agent rebuilt all 142 Lean files offline with the
+    pinned libraries and ran Lake Comparator in paranoid mode on fresh exports. Since then
+    only comments in five Lean files, the README and the metadata have changed. Lean’s
+    default and paranoid kernels, con-leche and con-ron accepted the proofs. Each theorem
+    uses only propext, Classical.choice and Quot.sound. The agent suggested edits. The
+    title, README and description were then rewritten. A separate run of Claude Opus 5.6,
+    the model that drafted them, compared the new text with the three Lean statements, by
+    reading and with a small calculation. A second OpenAI Codex run checked the rewrite
+    against Challenge.lean and the sources it had at hand, and recalculated the three-level
+    example and the qubit formula without rebuilding the package. After that only wording
+    changed. `lake build` and `lake comparator --paranoid` passed again on the present Lean
+    files. The remark on the Lean repository of A. and B. Westerbaan was added on 31
+    December 2026, after these checks. No outside expert has reviewed the Lean files or the
+    text.
+
+sources:
+  - title: >-
+      Sequential Products on Finite-Dimensional Euclidean Jordan Algebras: A Complete
+      Classification
+    type: paper
+    authors:
+      - "Bryan Ehrlich"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Manuscript by the same author.
+  - title: >-
+      Sequential product spaces are Jordan algebras
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.11139"
+    location: "J. Math. Phys. 60 (2019), 062201. Definition 2 and Theorem 1 of arXiv version 3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Definition 2 gives the seven laws. Theorem 1 identifies a finite-dimensional
+      order-unit space carrying such a rule with a Euclidean Jordan algebra up to
+      order isomorphism. This entry already assumes the Jordan algebra.
+  - title: >-
+      Sequential products on effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Richard Greechie"
+    id: "doi:10.1016/S0034-4877(02)80007-6"
+    location: "Rep. Math. Phys. 49 (2002), 87-111"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduced sequential effect algebras, whose five laws are the seven used here without
+      continuity. Cited from later papers.
+  - title: >-
+      A uniqueness problem of the sequence product on operator effect algebra E(H)
+    type: paper
+    authors:
+      - "Liu Weihua"
+      - "Wu Junde"
+    id: "arXiv:0812.0630"
+    location: "J. Phys. A: Math. Theor. 42 (2009), 185206. Theorem 4.3 and Remark 1 of arXiv version 3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4.3 and Remark 1 show in finite dimension that a^(1/2+it) b a^(1/2-it) obeys
+      the five laws for every real t. Here this is proved for size 3 and up together with
+      continuity, and it is shown that there are no other rules.
+  - title: >-
+      Sequential product on standard effect algebra E(H)
+    type: paper
+    authors:
+      - "Shen Jun"
+      - "Wu Junde"
+    id: "arXiv:0905.0596"
+    location: "J. Phys. A: Math. Theor. 42 (2009), 345203. Theorem 3.1 and Example 3.2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 3.1 characterizes a functional-calculus construction. In Example 3.2
+      each unordered pair of complementary rank-one qubit projections can have its own t.
+  - title: >-
+      Three characterisations of the sequential product
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.08453"
+    location: "J. Math. Phys. 59 (2018), 082202. Section 5 and Theorem A.6 of the arXiv version"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem A.6 gives the five laws for the Lüders rule on Euclidean Jordan algebras.
+      Theorem 5.11 singles it out under continuity in the initial effect and invariance
+      under all unital linear order automorphisms. Section 5 introduces the comparison
+      map used here, Q(a^(−1/2)) applied to a∘b for invertible a.
+  - title: >-
+      On an algebraic generalization of the quantum mechanical formalism
+    type: paper
+    authors:
+      - "Pascual Jordan"
+      - "John von Neumann"
+      - "Eugene Wigner"
+    id: "doi:10.2307/1968117"
+    location: "Ann. of Math. 35 (1934), 29-64"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Shows that every finite-dimensional Euclidean Jordan algebra is a product of blocks of
+      the kinds treated here. That theorem isn't used or proved here. Cited from later
+      papers.
+  - title: >-
+      Order isomorphisms between cones of JB-algebras
+    type: paper
+    authors:
+      - "Hendrik van Imhoff"
+      - "Mark Roelands"
+    id: "arXiv:1904.09278"
+    location: "Studia Math. 254 (2020), 179-198. Corollary 2.5 of arXiv version 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Corollary 2.5 says that a linear order isomorphism that keeps the unit keeps the
+      Jordan product. The Lean files contain their own proof of the case needed.
+  - title: >-
+      Sequential Effect Algebras: Algebraic Structure, Measurement Composition, Rigidity and Classification
+    type: paper
+    authors: ["Joaquim Reizi Higuchi"]
+    id: "https://zenodo.org/records/25633565"
+    location: "v0.6.1, §11.2–11.9, Theorems 11.7 and 11.8, pp. 11–18"
+    relationship: background
+    note: >-
+      Assumes homogeneity and fixes the action of projections. Classifies
+      products without assuming continuity and treats the continuous complex and
+      qubit cases explicitly. Here S1–S7 imply those projection and scaling laws.
+      We require continuity and obtain a continuous field for every spin dimension d ≥ 2.
+
+related_formalizations:
+  - id: "https://github.com/westerbaan/theses/tree/679be251fbdfc924f93977555788b3eb931c230e"
+    relationship: other
+    note: >-
+      Theses of Abraham and Bas Westerbaan, file lean/Papers/SEA/JordanSEA.lean. Its theorem
+      sea16_eja proves that the Lüders rule obeys the five laws of Gudder and Greechie on
+      every finite-dimensional Euclidean Jordan algebra. That is part of the existence half
+      here. It does not say which other rules there are. Read, not compiled. Nothing here is
+      taken from it.
+  - id: "PALOMAR-2026-08-22-000006"
+    relationship: other
+    note: >-
+      Bryan Ehrlich’s compared statements give necessity for real symmetric matrices of size
+      n ≥ 1 and complex Hermitian matrices of size n ≥ 3. The wider repository
+      proves the complex converse. Here both converses enter the comparison,
+      together with quaternionic (n ≥ 3) and octonionic (n = 3) rigidity, the spin
+      classification for d ≥ 2 and independent choices on finite products.
+  - id: "PALOMAR-2026-08-21-000009"
+    relationship: other
+    note: >-
+      Bryan Ehrlich also registered Albert’s power-associativity theorem there.
+      Here it supports the spectral theory in EuclideanJordan.
+  - id: "ehrlich-b/sequential-products-lean@92e4a10d70666e98ece3a13b516a4bbacccf77cb"
+    relationship: other
+    note: >-
+      The manuscript also records a complex-qubit classification and twist
+      sufficiency in this earlier development. Here the spin theorem covers
+      every vector dimension d ≥ 2.
+  - id: "ehrlich-b/research@b7465f37a7eec8b4a4b1759d53057de7bfa1c077"
+    relationship: other
+    note: >-
+      The manuscript records general Lüders sufficiency and a rigidity argument
+      for strictly positive diagonal inputs in quaternionic and octonionic models
+      with an Archimedean order hypothesis. The present comparison includes all
+      effects in those models in the stated sizes.
+  - id: "PALOMAR-2026-08-23-000005"
+    relationship: builds-on
+    note: >-
+      By the same author. The folder EuclideanJordan is taken from its repository, in a
+      shortened form and moved to the present version of Lean.
+  - id: "Measure a, then b: five laws leave only one rule, √a·b·√a, in infinite dimension"
+    relationship: other
+    note: >-
+      By the same author. It shows that on the effects of an infinite-dimensional complex
+      Hilbert space √a b √a is the only product that obeys the five laws, without
+      continuity. Neither entry uses the other.
+  - id: "https://github.com/google-deepmind/formal-papers-2008/tree/fccc872ec03febdc118c79bbf900afb300682070/arxiv/0812.0630"
+    relationship: independent
+    note: >-
+      The folder arxiv/0812.0630 formalizes Liu and Wu's paper: in finite dimension the
+      rules with t obey the five laws. Nothing here is taken from it.
