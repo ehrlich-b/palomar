@@ -1,0 +1,269 @@
+version: v0.4
+
+project:
+  name: "Laws for yes-or-no tests made one after another force a Jordan algebra, in any dimension"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    Two polarising filters at right angles block all light. Slip a third one between them at
+    a slant and some light comes through. Put it behind them and it stays dark. So when
+    yes-or-no tests follow one another, their order matters. What follows from a few laws
+    for such tests? AI found the proof given here and wrote it in Lean, which checked it. No
+    person has reviewed it.
+
+
+    The laws say how the chances of tests add, how a test can be weakened, how one test
+    follows another, and that growing families of tests have limits. Proved here, in every
+    dimension: the tests are then the elements between 0 and 1 of a JB-algebra, a Jordan
+    algebra with a fitting norm, such as the Hermitian n × n matrices with the product (ab +
+    ba)/2, or the real functions on a finite set in ordinary probability. In the usual
+    terms, every convex normal sequential effect algebra is the unit interval of a
+    JB-algebra. Two further laws that earlier theorems assumed, compressibility and
+    quadraticity, follow too.
+
+
+    A. Westerbaan, B. Westerbaan and van de Wetering raised the JB representation question
+    in 2020, and Higuchi stated it as Open Problem 1.1 in October 2026. Already known:
+    finite dimension (van de Wetering with continuity, Higuchi without), and every dimension
+    with those two laws assumed (van de Wetering, B. Westerbaan). An AI search found no
+    earlier proof of the general case; it could have missed one. The theorem doesn't say
+    that "first a, then b" must follow the usual quantum formula.
+
+classification:
+  arxiv: [math-ph, math.OA, quant-ph]
+  msc2020: ["17C65", "46L70", "81P10"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        GPT-6.3 Astra (OpenAI) and Claude Fable 5.2 (Anthropic) found the proof and wrote it
+        in Lean, each of them substantial parts. The README lists which. Claude Opus 5.6
+        (Anthropic) put the files into their present form and wrote the README and this
+        description. Gemini 4 Neon (Google) suggested changes to the texts. All of it was
+        done under Bryan Ehrlich's direction.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "GPT-6.3 Astra (OpenAI)"
+  notes: >-
+    Claude Opus 5.6 built the files from nothing and ran `lake comparator --paranoid` during
+    preparation. After that GPT-6.3 Astra, one of the two models that found the proof,
+    reviewed the package in a separate run. It compared the three selected Lean statements
+    with Higuchi's definitions and questions, checked the separate result for sequences
+    against van de Wetering's 2018 paper, and checked the proof outline and the examples. It
+    rebuilt the project offline and ran `lake comparator --paranoid` again. Lean's default
+    and paranoid kernels, con-leche and con-ron accept the solution. The proofs, including
+    both versions of the result for sequences, use only propext, Classical.choice and
+    Quot.sound. All three proofs also work with just the sequence forms of N1 and N3 as
+    limit assumptions. Astra proposed corrections. A second review run checked the shortened
+    texts, and a third one the wording that was changed after that. None of them searched
+    for earlier proofs. The remarks on the second search and on the Lean repository of A.
+    and B. Westerbaan were added later, on 31 December 2026, and were not part of these
+    reviews. No person has reviewed the proof, the Lean statements or the text.
+
+sources:
+  - title: >-
+      The general case, from the laws alone
+    type: original-proof
+    relationship: other
+    note: >-
+      Every convex normal sequential effect algebra, in every dimension, is the unit interval
+      of a JB-algebra, and compressibility and quadraticity follow from the laws. Proved in
+      this repository. Special cases and versions with extra laws were known and are listed
+      below. An AI literature search on 29 December 2026, continued on 31 December with
+      GitHub's code search, found no earlier proof of the general case. It did not cover
+      Google Scholar, MathSciNet or Chinese databases.
+  - title: >-
+      Partial representation results and open problems for convex normal sequential effect
+      algebras
+    type: paper
+    authors:
+      - "Joaquim Reizi Higuchi"
+    id: "doi:10.5281/zenodo.23338557"
+    location: "13 October 2026. Definitions 2.1 and 2.2, Open Problems 1.1 and 2.1, Theorem 3.8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Source of the laws, of the definition of a JB-algebra used here, and of the two
+      questions answered. Open Problem 1.1 asks whether every convex normal sequential
+      effect algebra is order isomorphic to the unit interval of a JB-algebra. Open Problem
+      2.1 asks whether compressibility and quadraticity follow from the laws. Theorem 3.8
+      proves 1.1 in finite dimension. The proof here is a different one and covers every
+      dimension. This includes the atomless case in 8.1 and rules out the counterexample
+      requested in 8.3. The other numbered problems are outside this entry's scope.
+  - title: >-
+      Three characterisations of the sequential product
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.08453"
+    location: "J. Math. Phys. 59 (2018), 082202"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Section 6 asks whether every convex σ-sequential effect algebra has a Jordan
+      structure. Bridge.jordan proves this here. Theorem 4.26 treats Hilbert sequential
+      effect spaces. In Definition 4.23 the associated space is complete for the inner
+      product norm and each left action is symmetric for that inner product.
+  - title: >-
+      Quantum Theory from Principles, Quantum Software from Diagrams
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:2101.03608"
+    location: "Thesis, Radboud University, 2021. Example 2.2.8, Remark 5.2.32, Theorem 5.2.35"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 5.2.35 proves the atomic case with finite bits and a norm-continuous product.
+      Remark 5.2.32 leaves open whether two extra laws can be dropped, and points out with
+      Example 2.2.8 that some completeness is needed.
+  - title: >-
+      Why do the quantum observables form a Jordan operator algebra?
+    type: paper
+    authors:
+      - "Gerd Niestegge"
+    id: "arXiv:1001.3797"
+    location: "Int. J. Theor. Phys. 43 (2004), 35-46"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Derives a Jordan algebra from axioms for conditional probabilities. Axiom (A1) is, in
+      that language, the identity between four products of two sharp effects that is proved
+      here from the laws.
+  - title: >-
+      An order-theoretic characterization of JB-algebras
+    type: paper
+    authors:
+      - "Mark Roelands"
+      - "Samuel Tiersma"
+    id: "arXiv:2507.09526"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1.1 characterises JB-algebras among complete order unit spaces by a
+      gauge-reversing bijection of the open cone. It does not mention tests, and it is not
+      used here.
+  - title: >-
+      The three types of normal sequential effect algebras
+    type: paper
+    authors:
+      - "Abraham Westerbaan"
+      - "Bas Westerbaan"
+      - "John van de Wetering"
+    id: "arXiv:2004.12749"
+    location: "Quantum 4 (2020), 378"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Raises the question on page 20 and says that the only known examples are unit
+      intervals of JB-algebras.
+  - title: >-
+      A computer scientist's reconstruction of quantum theory
+    type: paper
+    authors:
+      - "Bas Westerbaan"
+      - "John van de Wetering"
+    id: "arXiv:2109.10707"
+    location: "J. Phys. A: Math. Theor. 55 (2022), 384002"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 75 gives the JB-algebra in every dimension if compressibility and quadraticity
+      are assumed as well. Footnote 14 says that both might hold for all convex sequential
+      effect algebras. Here both are proved from the laws, which include limits.
+  - title: >-
+      Sequential product spaces are Jordan algebras
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.11139"
+    location: "J. Math. Phys. 60 (2019), 062201"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves the finite-dimensional case for products that are continuous in the first
+      effect, and a version for every dimension (Theorem 4) with the two further laws.
+  - title: >-
+      Spectral order unit spaces and JB-algebras
+    type: paper
+    authors:
+      - "Anna Jenčová"
+      - "Sylvia Pulmannová"
+    id: "arXiv:2208.08740"
+    location: "J. Math. Anal. Appl. 520 (2023), 126911"
+    relationship: other
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4.2, after Alfsen and Shultz, uses an identity between four products of two
+      sharp effects as a criterion for being a JB-algebra. Here the identity is proved from
+      the laws, and the step from the identity to the JB-algebra is proved again in Lean.
+  - title: >-
+      Representation theorem for convex effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Sylvia Pulmannová"
+    location: "Comment. Math. Univ. Carolin. 39 (1998), 645-659"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Shows that convex effect algebras are intervals in ordered vector spaces. The step is
+      proved again here. Cited from later papers.
+  - title: >-
+      Sequential products on effect algebras
+    type: paper
+    authors:
+      - "Stan Gudder"
+      - "Richard Greechie"
+    id: "doi:10.1016/S0034-4877(02)80007-6"
+    location: "Rep. Math. Phys. 49 (2002), 87-111"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduced sequential effect algebras, from which the five laws for the product come.
+      Cited from later papers.
+  - title: >-
+      A uniqueness problem of the sequence product on operator effect algebra E(H)
+    type: paper
+    authors:
+      - "Liu Weihua"
+      - "Wu Junde"
+    id: "arXiv:0812.0630"
+    location: "J. Phys. A: Math. Theor. 42 (2009), 185206"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4.3 gives a second product on matrices that obeys the five laws. It shows why
+      the theorem here says nothing about the form of x∘y in general.
+
+related_formalizations:
+  - id: "https://github.com/westerbaan/theses/tree/679be251fbdfc924f93977555788b3eb931c230e"
+    relationship: other
+    note: >-
+      Theses of Abraham and Bas Westerbaan, folder lean/Papers. It proves the other direction:
+      the unit interval of every JB-algebra is a convex sequential effect algebra
+      (sea16_jb_unconditional_all), and that of every JBW-algebra a normal one
+      (sea16_jbw_unconditional). The theorem proved here is not there. The version that
+      assumes compressibility and quadraticity is stated without proof (WeteringSequentialJB).
+      Read, not compiled. Neither uses the other.
+  - id: "PALOMAR-2026-08-22-000006"
+    relationship: builds-on
+    note: >-
+      By the same author. OrderUnitSpace.lean, the file on ordered spaces with a unit, is
+      taken from its repository.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/400c973755de58fa2b4774520d5ba0c5e58c7359"
+    relationship: builds-on
+    note: >-
+      EffectAlgebra.lean and parts of JordanAlgebra.lean are taken from this public library.
+  - id: "Measure a, then b: five laws leave only one rule, √a·b·√a, in infinite dimension"
+    relationship: other
+    note: >-
+      By the same author. It shows that on the effects of an infinite-dimensional complex
+      Hilbert space, √a b √a is the only product that obeys the five laws. Neither entry
+      uses the other.

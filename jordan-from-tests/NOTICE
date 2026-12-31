@@ -1,0 +1,22 @@
+Rules for yes-or-no tests made one after another force a Jordan algebra, in any dimension
+Copyright 2026 Bryan Ehrlich
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Two files contain work of the Tau Ceti contributors, from the public library
+Tau Ceti (https://github.com/TauCetiProject/TauCeti, Apache License 2.0), as of
+commit 400c973755de58fa2b4774520d5ba0c5e58c7359:
+
+  SequentialJordan/EffectAlgebra.lean
+      from TauCeti/Algebra/Order/EffectAlgebra.lean, shortened
+      (copyright 2026 The Tau Ceti contributors)
+
+  SequentialJordan/JordanAlgebra.lean
+      parts of TauCeti/Algebra/Regular/SMul.lean,
+      TauCeti/Algebra/Jordan/Quadratic.lean and TauCeti/Algebra/Jordan/PowerAssoc.lean
+      (copyright 2026 The Tau Ceti contributors), and of
+      TauCeti/Algebra/Jordan/Basic.lean and TauCeti/Algebra/Jordan/FundamentalFormula.lean
+      (copyright 2026 Bryan Ehrlich), adapted
+
+SequentialJordan/OrderUnitSpace.lean is a shortened copy of
+RadicalRelativity/OrderUnitSpace.lean in
+https://github.com/ehrlich-b/sequential-products-lean, by the same author.
