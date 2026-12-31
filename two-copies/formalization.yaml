@@ -1,0 +1,169 @@
+version: v0.4
+
+project:
+  name: "If products describe two copies of a system, it is made of complex matrices"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    This is a Lean proof of a published theorem, Theorem 3 of John van de Wetering's paper
+    "Sequential product spaces are Jordan algebras" (2019). AI wrote it, and Lean accepts
+    it. No person has reviewed it.
+
+
+    Quantum theory uses complex matrices. For a single system, real symmetric matrices with
+    the rule a∘b = √a·b·√a obey the seven laws for "first a, then b" as well.
+
+
+    Suppose these laws hold both for one finite-dimensional system and for a pair of copies.
+    Assume that the observables of the pair form the full real tensor product (local
+    tomography), that products of tests are tests, and that testing two products one after
+    the other is the same as testing each copy by itself. Then the observables of the system
+    are exactly the lists of complex Hermitian matrices of some fixed sizes, up to a linear
+    bijection that keeps the unit and, in both directions, the order. Lists of 1 by 1
+    matrices give ordinary probability.
+
+
+    The smallest example is a count. A real symmetric 2 by 2 matrix has 3 numbers, so the
+    tensor product gives 9 for two copies. But four joint results that exclude each other
+    need 10. For complex matrices the tensor product gives 16, and 16 are needed.
+
+
+    The theorem says that "first a, then a" gives the square of a. It doesn't say what
+    "first a, then b" is.
+
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: ["81P16", "17C90"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The theorem is John van de Wetering's. Claude Opus 5.6 (Anthropic) wrote the Lean
+        proof of the count that this entry uses. The files that make the system a Jordan
+        algebra and list all such algebras are older, by GPT-6.1 Terra, GPT-6.1 Sol, GPT-6.2
+        Sol and GPT-6.3 Astra (OpenAI) and, for the folder EuclideanJordan, by Claude
+        models. GPT-6.3 Astra wrote Challenge.lean. Gemini 4 Neon (Google) moved all files
+        to Lean 4.38.0-rc2 and wrote the examples. Claude Opus 5.6 also searched for earlier
+        work and wrote the README and this description. Bryan Ehrlich directed the work.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "GPT-6.3 Astra (OpenAI)"
+  notes: >-
+    Before the files were moved to the present version of Lean, GPT-6.3 Astra compared the
+    earlier proof with Theorem 3 and its definitions, redid the count and looked for
+    counterexamples. It rebuilt 53 modules and replayed all 374, including 321 from cache.
+    The same run wrote Challenge.lean and added the proof that squares are kept. Then Gemini
+    4 Neon ran `lake build`, `lake comparator --paranoid` and the axiom audit in a fresh
+    clone without network access. Lean's default and paranoid kernels, con-leche and con-ron
+    accept the theorem. The proof uses only propext, Classical.choice and Quot.sound. A
+    separate run of Claude Opus 5.6, the model that also wrote the count, compared the
+    statement with the paper, rebuilt the package without network access, ran `lake
+    comparator --paranoid`, and searched the list of Jordan algebras for a counterexample
+    without finding one. After that comments in the Lean files were shortened, the README
+    and this file were added, and the build and the comparator passed again. A further run
+    of GPT-6.3 Astra read Challenge.lean before the README and compared it clause by clause
+    with Definitions 1, 2 and 4 and Theorem 3. It checked the proof outline, the examples
+    and the counts, and the citations it had at hand. It checked the named declarations
+    against compiled files and read the logs of the build, the axiom audit and the
+    comparator. It did not rebuild the package or search the web. Its corrections are in the
+    README and in this file. No person has reviewed the proof, the Lean statement or the
+    text.
+
+sources:
+  - title: >-
+      Sequential product spaces are Jordan algebras
+    type: paper
+    authors:
+      - "John van de Wetering"
+    id: "arXiv:1803.11139"
+    location: "J. Math. Phys. 60 (2019), 062201. Theorem 3 of arXiv version 3, p. 19"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 3, with Definitions 1, 2 and 4: a finite-dimensional sequential product space
+      that has a locally tomographic composite with itself is the self-adjoint part of a
+      C*-algebra. The first step is Theorem 1 of the paper, also proved here: such a space
+      is a Euclidean Jordan algebra. The last step differs. The paper compares rank and
+      dimension of whole blocks (Propositions 39 and 40), and this proof counts dimensions
+      for two results at a time.
+  - title: >-
+      Local tomography and the Jordan structure of quantum theory
+    type: paper
+    authors:
+      - "Howard Barnum"
+      - "Alexander Wilce"
+    location: "Found. Phys. 44 (2014), 192-212"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      A similar result that starts from Jordan algebras. Cited from van de Wetering's paper.
+  - title: >-
+      JB-algebras with tensor products are C*-algebras
+    type: paper
+    authors:
+      - "Harald Hanche-Olsen"
+    location: "Operator Algebras and their Connections with Topology and Ergodic Theory, Springer, 1985, 223-229"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      A similar result for JB-algebras that can be combined with a quantum bit. Cited from
+      van de Wetering's paper.
+  - title: >-
+      Local tomography and the role of the complex numbers in quantum mechanics
+    type: paper
+    authors:
+      - "Gerd Niestegge"
+    id: "arXiv:2001.11421"
+    location: "Proc. R. Soc. A 476 (2020), 20200063. Theorem 7.3 of arXiv version 2, p. 15"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 7.3 also uses two copies of one system. It starts from a finite-dimensional
+      formally real Jordan algebra without spin factors and from yes-or-no propositions, not
+      from laws for measuring.
+  - title: >-
+      On an algebraic generalization of the quantum mechanical formalism
+    type: paper
+    authors:
+      - "Pascual Jordan"
+      - "John von Neumann"
+      - "Eugene Wigner"
+    id: "doi:10.2307/1968117"
+    location: "Ann. of Math. 35 (1934), 29-64"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The list of all finite-dimensional Euclidean Jordan algebras, which the last step
+      uses. It is proved in the Lean files too. Cited from later papers.
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-27-000005"
+    relationship: independent
+    note: >-
+      By Robert R. MacGregor. The library behind this entry already proves that every such
+      Jordan algebra splits into simple ones, which is proved here again.
+  - id: "PALOMAR-2026-12-11-000005"
+    relationship: independent
+    note: >-
+      By Robert R. MacGregor. The library behind this entry already proves the
+      classification of the simple Jordan algebras, which is proved here again.
+  - id: "PALOMAR-2026-08-23-000005"
+    relationship: builds-on
+    note: >-
+      By the same author. The folder EuclideanJordan is taken from its repository, in a
+      shortened form and moved to the present version of Lean.
+  - id: "PALOMAR-2026-08-22-000006"
+    relationship: other
+    note: >-
+      By the same author. It uses the same seven laws and finds the products that can obey
+      them on real symmetric matrices, and on complex Hermitian ones from size 3 up. Its
+      file RadicalRelativity/LocalTomography.lean compares dimensions: from size 2 up, those
+      of complex matrices multiply as two copies need, and those of real and quaternionic
+      ones don't. It names Theorem 3 of van de Wetering but doesn't prove it.

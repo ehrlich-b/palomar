@@ -1,6 +1,6 @@
 # Measure a, then b: what can the rule be?
 
-**AI found the proofs of the first two results below, and of those under "Other questions", and wrote them in Lean, a language in which a computer checks every step. The older entries were written mostly by AI. Bryan Ehrlich directed the work. Nothing here has been peer reviewed.**
+**AI found the proofs of the first two results below, and of those under "Other questions", and wrote them in Lean, a language in which a computer checks every step. The other entries were written mostly by AI. Bryan Ehrlich directed the work. Nothing here has been peer reviewed.**
 
 Send a photon through a filter that dims some polarisations, then through another. How likely is it to pass both? Quantum theory describes the filters by operators a and b, and passing both usually by √a·b·√a, the *Lüders rule*. But the operators don't say what the filters do to the photon, so other rules are possible.
 
@@ -17,6 +17,7 @@ In the picture a = diag(1, 1/4), b is the projection onto (1, 1)/√2, and the p
 | [In infinite dimension, five laws leave only √a·b·√a.](one-rule/README.md) | Finite dimension allows others: Liu and Wu (2009), in Lean by Google DeepMind. Infinite, two more conditions: van de Wetering (2018). | What one device does, or which rules finite dimension allows. |
 | [In any dimension, laws for tests made one after another force a Jordan algebra.](jordan-from-tests/README.md) | In finite dimension van de Wetering (2019) assumed continuity in the first test and Higuchi (2026) did without it. Any dimension, with two more laws: van de Wetering, B. Westerbaan. | Which rule for "a, then b" holds, or which Jordan algebras have one. |
 | [Continuous rules under the laws](https://palomar-registry.org/entry?id=PALOMAR-2026-08-22-000006&version=1) must be √a·b·√a for real matrices, a^(1/2+it)·b·a^(1/2−it) (t real) for complex ones from size 3. | Liu and Wu (2009): the rules with t obey the laws. | That all these rules obey the laws, or anything about complex 2 × 2 matrices. |
+| [If products describe two copies of a system, it is made of complex matrices.](two-copies/README.md) | Van de Wetering (2019) proved the theorem. This is a Lean proof of it. | Which rule for "a, then b" holds, or anything about infinite dimension. |
 
 ## Other questions about quantum theory
 
