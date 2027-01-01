@@ -1,0 +1,195 @@
+version: v0.4
+
+project:
+  name: "How far can odds stray from the weights if skipping a step hardly changes them?"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    Suppose that every result of an experiment happens. What odds of seeing each result
+    should somebody write down beforehand? AI found the proofs and wrote them in Lean. Lean
+    accepts them. No person has reviewed them.
+
+
+    Each result has a weight (in quantum theory, its squared amplitude), and results split
+    step by step into parts that share it. The odds, numbers from 0 to 1, add up to 1, the
+    parts of a result share its odds, and nothing depends on the future. Skipping a step
+    changes the odds of any set of results in the next one by at most ε. Then every step shares out the odds by weight,
+    to within ε, and n steps to within n·ε. So if all starts with one result, the odds are
+    the weights to within n·ε. The bounds ε and n·ε can't be improved as long as they are at
+    most 1.
+
+
+    With at most D ≥ 3 results at a time, even if skipping steps of every duration but one
+    changes nothing, a result of weight 0.98 can get the odds 0.
+
+
+    The question belongs to the study of probability in many-worlds quantum theory. Close
+    results are known on dividing claims and updating probabilities. An AI search found no
+    earlier proof that the bounds can't be improved, but it could have missed one.
+    The theorems don't show that all results happen, or why there are odds at all.
+
+classification:
+  arxiv: [math.PR, econ.TH]
+  msc2020: ["60A05", "91B32"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6 (Anthropic) found the bounds for single results, for one step and
+        for n steps, and showed that they cannot be improved. GPT-6.3 Astra (OpenAI) found
+        the proofs for sets of results and for a limit on the number of results, and
+        completed the Lean files. For the first theorem it took over an earlier, unpublished
+        version in weights by Claude Opus 5.6, one file of it unchanged. An earlier sketch
+        and one earlier Lean file are by Claude Opus 5.5. Claude Opus 5.6 wrote the README
+        and this description, after drafts by Gemini 4 Neon (Google) and GPT-6.3 Astra.
+        Bryan Ehrlich directed the work.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "GPT-6.3 Astra (OpenAI), a separate run that took no part in this package"
+  notes: >-
+    GPT-6.3 Astra also completed the Lean files, but a separate run did the review. It read
+    Challenge.lean before the other texts, compared the README, the abstract and this file
+    with both theorems and their proofs, and ran `lake build`, `lake comparator --paranoid`,
+    the axiom audit and Swap.lean on a fresh copy. Lean's default and paranoid kernels,
+    con-leche and con-ron accept both theorems. The proofs use only propext,
+    Classical.choice and Quot.sound. After that some wording was corrected. No person has
+    reviewed the proofs or the Lean statements.
+
+sources:
+  - title: >-
+      Both theorems as stated in Challenge.lean
+    type: original-proof
+    relationship: other
+    note: >-
+      Proved in this repository. For ε = 0 and for the upper bounds close results are known,
+      and they are listed below. An AI literature search on 29 December 2026 found no
+      earlier proof that the bounds cannot be improved, or that one untested duration can
+      leave an error close to 1. It covered the general web, arXiv and RePEc, left some
+      sources unchecked, and could have missed something.
+  - title: >-
+      Rationing problems: Extensions and Multi-issue analysis
+    type: other
+    authors:
+      - "Pere Timoner Lledó"
+    id: "https://diposit.ub.edu/server/api/core/bitstreams/fe6fd88b-8189-472d-80ec-f2acadbb3827/content"
+    location: "Thesis, 2016. Theorem 4.3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4.3: if direct and two-stage division of an amount agree for every grouping of
+      the claimants, it is divided in proportion to the claims. The same rule is used at
+      both stages. Here the rule may depend on the whole past, and an error ε is allowed.
+  - title: >-
+      Decentralized rationing problems and the proportional rule
+    type: paper
+    authors:
+      - "Josep M. Izquierdo"
+      - "Pere Timoner"
+    id: "https://diposit.ub.edu/server/api/core/bitstreams/379ddadd-82f0-4369-b53c-cb6735c068bd/content"
+    location: "Manuscript, 2018, Theorem 2. Published in Economics Letters 175 (2019), 88-91"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 2 gives the same characterisation of proportional division as the thesis
+      above.
+  - title: >-
+      Laws and Symmetry
+    type: book
+    authors:
+      - "Bas C. van Fraassen"
+    location: "1989. Chapter 13, Section 4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Derives Jeffrey conditionalization, which is sharing in proportion, from a symmetry
+      under embeddings that preserve the measure.
+  - title: >-
+      Non-Manipulable Division Rules in Claim Problems and Generalizations
+    type: paper
+    authors:
+      - "Biung-Ghi Ju"
+      - "Eiichi Miyagawa"
+      - "Toyotaka Sakai"
+    id: "https://kuwpaper.ku.edu/2003Papers/200307Ju-Miyagawa-Sakai.pdf"
+    location: "Manuscript, 2005. Corollary 11"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Corollary 11 characterises proportional division for at least three potential
+      claimants, among other conditions by the demand that merging or splitting two claims
+      changes nothing. With some work the statement about steps with at most D - 2 results
+      follows from it.
+  - title: >-
+      A generalization of Gleason's frame function for quantum measurement
+    type: paper
+    authors:
+      - "John J. Benedetto"
+      - "Paul J. Koprowski"
+      - "John S. Nolan"
+    id: "arXiv:2001.06738"
+    location: "Example 5.7 and Lemma 5.8 of arXiv version 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Example 5.7 and Lemma 5.8 show the same difference between two and three places, for
+      one-dimensional Parseval frames.
+  - title: >-
+      Law Invariant Risk Measures have the Fatou Property
+    type: paper
+    authors:
+      - "E. Jouini"
+      - "W. Schachermayer"
+      - "N. Touzi"
+    id: "https://www.mat.univie.ac.at/~schachermayer/pubs/preprnts/prpr0123.pdf"
+    location: "Proof of Lemma 4.2, steps 1 and 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The averaging argument in the proof of Lemma 4.2 gives the upper bound ε for one step,
+      once skipping a step is turned into a comparison with one common forecast. The proof
+      here averages over finitely many ways to place the same pieces instead.
+  - title: >-
+      Adapted law invariant risk measures have the Fatou property
+    type: paper
+    authors:
+      - "Walter Schachermayer"
+      - "Maxime Sylvestre"
+    id: "arXiv:2612.37834"
+    location: "Proposition 4.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proposition 4.1 is a version of that averaging argument for several functions at once.
+      It gives the upper bound for sets of results that come from many parents.
+  - title: >-
+      Probability in many-worlds theories
+    type: paper
+    authors:
+      - "Anthony J. Short"
+    id: "arXiv:2106.16145"
+    location: "Section 3 and Theorem 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Section 3 and Theorem 2 derive squared amplitudes as probabilities in a quantum model
+      in which they depend only on the present state, absent results get 0, and separate
+      blocks keep their total. Here the odds may depend on the past, and the weights are
+      given.
+
+related_formalizations:
+  - id: "Sharp forecast bound with weights (unpublished Lean draft, December 2026)"
+    relationship: builds-on
+    note: >-
+      By Claude Opus 5.6, directed by the same author. The proof of the first theorem takes
+      it over. The file Forecast/Groups.lean is a copy of the one in the draft, without a change.
+  - id: "Forecast bounds with orthogonal vectors (unpublished Lean drafts, December 2026)"
+    relationship: adapts
+    note: >-
+      Earlier files of the same project, in which a result is a vector and its weight is the
+      squared length. Here there are only weights.

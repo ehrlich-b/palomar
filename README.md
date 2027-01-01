@@ -25,6 +25,7 @@ In the picture a = diag(1, 1/4), b is the projection onto (1, 1)/√2, and the p
 |---|---|---|
 | [Which grey filters rule out interference of three or more slits.](slit-filters/README.md) | Ududec (2012): a system with three-slit interference. Niestegge (2014): there is none if all such filters are allowed, in both directions. | Why a filter should dim interference as it does in quantum theory. |
 | [Two questions, one quantum bit: a complex one does better than a real one.](two-questions/README.md) | Tavakoli and others (2020): the best plan for the second question alone. | What entanglement allows, or plans that aren't the best for the first question. |
+| [If skipping a step hardly changes the odds of any set of results, every step shares the odds out nearly by weight.](odds-and-weights/README.md) Here the parts of a result share its odds, and nothing depends on the future. With a limit on the number of results it can fail. | With no change at all: Timoner (2016), for dividing money by claims. Short (2023): squared amplitudes, if the odds depend only on the present state, absent results get 0, and groups that don't mix keep their totals. | That every result happens, or why there are odds at all. |
 
 ## Known theorems
 

@@ -11,7 +11,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: contrules001
+      request_id: oddsweights1
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"continuous-rules","comparator_config_path":"continuous-rules/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"odds-and-weights","comparator_config_path":"odds-and-weights/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
